@@ -2924,7 +2924,9 @@ html[data-theme="light"] .project-number {
     height: 600px;
     min-height: 600px;
   }
-  /* PROJECT AUTO SLIDER */
+}
+
+/* PROJECT AUTO SLIDER */
 
 .project-carousel {
   width: 100%;
@@ -3062,4 +3064,4 @@ html[data-theme="light"] .project-number {
     padding: 8px 10px;
   }
 }
-}
+

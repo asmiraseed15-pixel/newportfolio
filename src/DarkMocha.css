@@ -1,0 +1,596 @@
+﻿@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap");
+
+/* =========================================
+   DARK MOCHA — DESIGN SYSTEM
+========================================= */
+
+:root {
+  --bg: #120c09;
+  --bg-secondary: #1c120e;
+
+  --surface: rgba(43, 29, 22, 0.82);
+  --surface-strong: rgba(49, 32, 24, 0.96);
+
+  --text: #f5eadc;
+  --muted: #bca997;
+
+  --accent: #c18a52;
+  --accent-strong: #98643b;
+  --accent-soft: #e2b987;
+  --accent-pink: #a86f50;
+
+  --border: rgba(210, 164, 112, 0.20);
+
+  --border-color: rgba(210, 164, 112, 0.20);
+  --card-bg: rgba(43, 29, 22, 0.82);
+  --text-color: #f5eadc;
+  --text-muted: #bca997;
+  --accent-color: #c18a52;
+
+  --shadow: 0 24px 65px rgba(0, 0, 0, 0.42);
+  --card-shadow: 0 18px 45px rgba(0, 0, 0, 0.30);
+}
+
+/* =========================================
+   WARM CREAM LIGHT THEME
+========================================= */
+
+html[data-theme="light"] {
+  --bg: #f5eee5;
+  --bg-secondary: #eee1d2;
+
+  --surface: rgba(255, 250, 244, 0.88);
+  --surface-strong: rgba(255, 252, 247, 0.98);
+
+  --text: #38251b;
+  --muted: #806b5b;
+
+  --accent: #a66e3e;
+  --accent-strong: #80502d;
+  --accent-soft: #c28b59;
+  --accent-pink: #a86f50;
+
+  --border: rgba(145, 96, 55, 0.18);
+
+  --border-color: rgba(145, 96, 55, 0.18);
+  --card-bg: rgba(255, 250, 244, 0.90);
+  --text-color: #38251b;
+  --text-muted: #806b5b;
+  --accent-color: #a66e3e;
+
+  --shadow: 0 24px 60px rgba(90, 57, 33, 0.10);
+  --card-shadow: 0 18px 45px rgba(90, 57, 33, 0.09);
+}
+
+/* =========================================
+   GLOBAL TYPOGRAPHY
+========================================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3,
+.section-heading h2,
+.hero h1 {
+  font-family: "Playfair Display", serif;
+}
+
+button,
+input,
+textarea {
+  font-family: "DM Sans", sans-serif;
+}
+
+/* =========================================
+   PORTFOLIO BACKGROUND
+========================================= */
+
+.portfolio {
+  background:
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgba(174, 112, 63, 0.15),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 88% 32%,
+      rgba(112, 68, 43, 0.16),
+      transparent 36%
+    ),
+    radial-gradient(
+      ellipse at 48% 90%,
+      rgba(193, 138, 82, 0.09),
+      transparent 38%
+    ),
+    var(--bg) !important;
+}
+
+html[data-theme="light"] .portfolio {
+  background:
+    radial-gradient(
+      ellipse at 12% 12%,
+      rgba(193, 138, 82, 0.12),
+      transparent 34%
+    ),
+    radial-gradient(
+      ellipse at 88% 32%,
+      rgba(166, 110, 62, 0.08),
+      transparent 36%
+    ),
+    var(--bg) !important;
+}
+
+/* =========================================
+   MOCHA AMBIENT GLOW
+========================================= */
+
+.aurora {
+  filter: blur(145px);
+  opacity: 0.16;
+  animation: mochaAmbient 20s ease-in-out infinite alternate;
+}
+
+.aurora-one {
+  background: radial-gradient(
+    circle,
+    #c18a52 0%,
+    #80502d 38%,
+    transparent 72%
+  );
+}
+
+.aurora-two {
+  background: radial-gradient(
+    circle,
+    #a66e3e 0%,
+    #70452d 38%,
+    transparent 72%
+  );
+}
+
+.aurora-three {
+  background: radial-gradient(
+    circle,
+    #e2b987 0%,
+    #98643b 38%,
+    transparent 72%
+  );
+}
+
+@keyframes mochaAmbient {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+  50% {
+    transform: translate3d(25px, -24px, 0) scale(1.06);
+  }
+  100% {
+    transform: translate3d(-18px, 20px, 0) scale(1);
+  }
+}
+
+/* =========================================
+   BACKGROUND GRID
+========================================= */
+
+.background-grid {
+  opacity: 0.16;
+  background-image:
+    linear-gradient(rgba(210, 164, 112, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(210, 164, 112, 0.045) 1px, transparent 1px);
+  background-size: 62px 62px;
+}
+
+/* =========================================
+   NAVBAR — MOCHA GLASS
+========================================= */
+
+.navbar {
+  background: rgba(18, 12, 9, 0.48);
+  border-bottom: 1px solid rgba(210, 164, 112, 0.08);
+}
+
+.navbar-scrolled {
+  background: rgba(24, 16, 12, 0.91);
+  border-bottom: 1px solid rgba(210, 164, 112, 0.18);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.30);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.navbar-logo {
+  color: #f5eadc;
+  font-family: "Playfair Display", serif;
+}
+
+.logo-symbol {
+  color: #21140d;
+  background: linear-gradient(135deg, #e2b987, #a66e3e);
+  box-shadow: 0 5px 22px rgba(193, 138, 82, 0.24);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.navbar-logo:hover .logo-symbol {
+  transform: rotate(-8deg) scale(1.08);
+  box-shadow: 0 8px 28px rgba(193, 138, 82, 0.38);
+}
+
+.logo-dot {
+  color: #d6a46e;
+}
+
+.navbar-menu a {
+  color: #c5b19d;
+}
+
+.navbar-menu a:hover {
+  color: #f3d2a7;
+}
+
+.navbar-menu a::after {
+  background: linear-gradient(90deg, #98643b, #e2b987);
+}
+
+.navbar-resume {
+  color: #f5eadc;
+  border-color: rgba(210, 164, 112, 0.38);
+  background: rgba(193, 138, 82, 0.10);
+}
+
+.navbar-resume:hover {
+  background: rgba(193, 138, 82, 0.20);
+  border-color: #d6a46e;
+  box-shadow: 0 0 24px rgba(193, 138, 82, 0.18);
+}
+
+.menu-toggle {
+  color: #f5eadc;
+  border-color: rgba(210, 164, 112, 0.25);
+  background: rgba(193, 138, 82, 0.10);
+}
+
+.menu-toggle:hover {
+  background: rgba(193, 138, 82, 0.20);
+  border-color: #c18a52;
+}
+
+@media (max-width: 900px) {
+  .navbar-menu {
+    background: rgba(31, 21, 16, 0.98);
+    border-color: rgba(210, 164, 112, 0.20);
+    box-shadow: 0 20px 55px rgba(0, 0, 0, 0.45);
+  }
+
+  .navbar-menu a:hover {
+    background: rgba(193, 138, 82, 0.12);
+  }
+}
+
+/* =========================================
+   HEADINGS AND ACCENT TEXT
+========================================= */
+
+.section-heading h2 {
+  color: var(--text);
+}
+
+.section-heading h2 span,
+.hero h1 span {
+  color: var(--accent-soft);
+}
+
+::selection {
+  color: #21140d;
+  background: #d6a46e;
+}
+
+/* =========================================
+   CARDS — MOCHA GLASS
+========================================= */
+
+.about-card,
+.voice-card,
+.skill-card,
+.project-card,
+.education-card,
+.experience-card,
+.service-card,
+.document-card,
+.detail-card,
+.floating-card,
+.contact-card {
+  border-color: var(--border);
+  box-shadow: var(--card-shadow);
+  transition:
+    transform 0.4s cubic-bezier(0.2, 0.75, 0.25, 1),
+    border-color 0.4s ease,
+    box-shadow 0.4s ease,
+    background 0.4s ease;
+}
+
+.about-card:hover,
+.skill-card:hover,
+.project-card:hover,
+.education-card:hover,
+.experience-card:hover,
+.service-card:hover,
+.document-card:hover,
+.detail-card:hover {
+  transform: translateY(-7px);
+  border-color: rgba(226, 185, 135, 0.48);
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.34),
+    0 0 25px rgba(193, 138, 82, 0.08);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.primary-btn,
+.resume-btn {
+  color: #21140d;
+  background: linear-gradient(135deg, #e2b987, #b77a43);
+  border: 1px solid rgba(226, 185, 135, 0.55);
+  box-shadow: 0 8px 25px rgba(166, 110, 62, 0.20);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease,
+    filter 0.3s ease;
+}
+
+.primary-btn:hover,
+.resume-btn:hover {
+  color: #1c120e;
+  transform: translateY(-3px);
+  box-shadow: 0 13px 32px rgba(193, 138, 82, 0.30);
+  filter: brightness(1.06);
+}
+
+.secondary-btn {
+  color: var(--text);
+  border-color: rgba(210, 164, 112, 0.40);
+  background: rgba(193, 138, 82, 0.07);
+  transition: all 0.3s ease;
+}
+
+.secondary-btn:hover {
+  color: var(--accent-soft);
+  border-color: var(--accent);
+  background: rgba(193, 138, 82, 0.13);
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   SOCIAL LINKS AND ICONS
+========================================= */
+
+.social-links a {
+  border-color: var(--border);
+  color: var(--accent-soft);
+  transition: transform 0.3s ease, color 0.3s ease, background 0.3s ease;
+}
+
+.social-links a:hover {
+  color: #21140d;
+  background: var(--accent-soft);
+  transform: translateY(-5px) rotate(4deg);
+}
+
+/* =========================================
+   PROJECT CAROUSEL — FIXED AT ALL WIDTHS
+========================================= */
+
+.project-carousel {
+  width: 100%;
+  max-width: 950px;
+  margin: 0 auto;
+}
+
+.project-carousel-stage {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+}
+
+.project-slide {
+  flex: 1;
+  min-width: 0;
+  animation: projectSlideIn 0.55s ease both;
+}
+
+.project-slide .project-card {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.project-slider-arrow {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  background: var(--card-bg);
+  color: var(--text-color);
+  cursor: pointer;
+  font-size: 20px;
+  transition: 0.3s ease;
+}
+
+.project-slider-arrow:hover {
+  color: #21140d;
+  background: var(--accent-soft);
+  transform: scale(1.1);
+}
+
+.project-slider-dot {
+  background: var(--text-muted);
+}
+
+.project-slider-dot.active {
+  background: var(--accent-color);
+}
+
+.skill-tech-list span {
+  border-color: var(--border-color);
+  color: var(--text-color);
+  background: var(--card-bg);
+}
+
+/* =========================================
+   THEME TOGGLE
+========================================= */
+
+.theme-toggle {
+  color: var(--accent-soft);
+  border-color: var(--border);
+  background: var(--surface);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.theme-toggle:hover {
+  transform: rotate(12deg) scale(1.08);
+  box-shadow: 0 0 20px rgba(193, 138, 82, 0.20);
+}
+
+/* =========================================
+   ENTRANCE AND MICRO ANIMATIONS
+========================================= */
+
+@keyframes mochaRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes mochaShimmer {
+  0% {
+    background-position: -200% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+.hero-content > * {
+  animation: mochaRise 0.75s ease both;
+}
+
+.hero-content > *:nth-child(1) { animation-delay: 0.08s; }
+.hero-content > *:nth-child(2) { animation-delay: 0.16s; }
+.hero-content > *:nth-child(3) { animation-delay: 0.24s; }
+.hero-content > *:nth-child(4) { animation-delay: 0.32s; }
+.hero-content > *:nth-child(5) { animation-delay: 0.40s; }
+.hero-content > *:nth-child(6) { animation-delay: 0.48s; }
+
+.hero-visual {
+  animation: mochaRise 1s ease both;
+}
+
+.section-heading {
+  animation: mochaRise 0.8s ease both;
+}
+
+.floating-card {
+  animation: floatingCard 5s ease-in-out infinite;
+}
+
+/* =========================================
+   LIGHT THEME FINISH
+========================================= */
+
+html[data-theme="light"] .navbar {
+  background: rgba(245, 238, 229, 0.72);
+}
+
+html[data-theme="light"] .navbar-scrolled {
+  background: rgba(255, 250, 244, 0.94);
+}
+
+html[data-theme="light"] .navbar-logo {
+  color: #38251b;
+}
+
+html[data-theme="light"] .navbar-menu a {
+  color: #806b5b;
+}
+
+html[data-theme="light"] .navbar-menu a:hover {
+  color: #80502d;
+}
+
+html[data-theme="light"] .navbar-resume {
+  color: #38251b;
+}
+
+html[data-theme="light"] .menu-toggle {
+  color: #38251b;
+}
+
+html[data-theme="light"] .aurora {
+  opacity: 0.07;
+}
+
+html[data-theme="light"] .project-number {
+  background: rgba(56, 37, 27, 0.82);
+}
+
+/* =========================================
+   RESPONSIVE CAROUSEL
+========================================= */
+
+@media (max-width: 640px) {
+  .project-carousel-stage {
+    gap: 7px;
+  }
+
+  .project-slider-arrow {
+    width: 36px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .project-slider-footer {
+    margin-top: 18px;
+  }
+
+  .skill-tech-list {
+    gap: 8px;
+  }
+
+  .skill-tech-list span {
+    font-size: 12px;
+    padding: 8px 10px;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

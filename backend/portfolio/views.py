@@ -56,7 +56,11 @@ class PortfolioContentAPIView(APIView):
             is_active=True
         ).first()
 
-        projects = Project.objects.filter(is_active=True)
+        # Projects ordered by display_order
+        projects = Project.objects.filter(
+            is_active=True
+        ).order_by("display_order", "id")
+
         skills = Skill.objects.filter(is_active=True)
         experiences = Experience.objects.filter(is_active=True)
         education = Education.objects.filter(is_active=True)
@@ -196,11 +200,11 @@ Message:
                 url="https://api.resend.com/emails",
                 data=payload,
                 headers={
-    "Authorization": f"Bearer {api_key}",
-    "Content-Type": "application/json",
-    "Accept": "application/json",
-    "User-Agent": "AsminaPortfolio/1.0",
-},
+                    "Authorization": f"Bearer {api_key}",
+                    "Content-Type": "application/json",
+                    "Accept": "application/json",
+                    "User-Agent": "AsminaPortfolio/1.0",
+                },
                 method="POST",
             )
 

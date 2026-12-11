@@ -166,11 +166,11 @@ class Education(models.Model):
 class PortfolioDocument(models.Model):
 
     DOCUMENT_TYPES = [
-        ("resume", "Resume"),
-        ("degree", "Degree Certificate"),
-        ("medical", "Medical Coding Certificate"),
-    ]
-
+    ("resume", "Resume"),
+    ("degree", "Degree Certificate"),
+    ("medical", "Medical Coding Certificate"),
+    ("genai", "GenAI Python Full Stack Certificate"),
+]
     FILE_TYPES = [
         ("image", "Image"),
         ("pdf", "PDF"),

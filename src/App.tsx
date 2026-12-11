@@ -1,7 +1,7 @@
-
-
+﻿
 import "./App.css";
 import Navbar from "./components/Navbar";
+import "./DarkMocha.css";
 import {
   useEffect,
   useRef,
@@ -287,6 +287,7 @@ function App() {
     return project.image || "/pro.png";
   };
 
+  // Live Demo and GitHub are kept separate.
   const projectDetails: ProjectDetails | null = activeProject
     ? {
         title: activeProject.title,
@@ -298,10 +299,7 @@ function App() {
           .map((technology) => technology.trim())
           .filter(Boolean),
         features: activeProject.features || [],
-        liveUrl:
-          activeProject.live_url ||
-          activeProject.github_url ||
-          "",
+        liveUrl: activeProject.live_url || "",
         githubUrl: activeProject.github_url || "",
       }
     : null;
@@ -518,18 +516,39 @@ function App() {
               {projectDetails.title}
             </div>
 
-            <a
-              className="viewer-download-btn"
-              href={
-                projectDetails.liveUrl ||
-                projectDetails.githubUrl
-              }
-              target="_blank"
-              rel="noreferrer"
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "flex-end",
+                gap: "12px",
+                flexWrap: "wrap",
+              }}
             >
-              <i className="bi bi-box-arrow-up-right"></i>
-              View Project
-            </a>
+              {projectDetails.liveUrl && (
+                <a
+                  className="viewer-download-btn"
+                  href={projectDetails.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="bi bi-box-arrow-up-right"></i>
+                  Live Demo
+                </a>
+              )}
+
+              {projectDetails.githubUrl && (
+                <a
+                  className="viewer-download-btn"
+                  href={projectDetails.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <i className="bi bi-github"></i>
+                  GitHub Repository
+                </a>
+              )}
+            </div>
           </div>
 
           <div className="project-detail-content">
@@ -553,18 +572,39 @@ function App() {
                 <h1>{projectDetails.title}</h1>
                 <p>{projectDetails.description}</p>
 
-                <a
-                  className="primary-btn"
-                  href={
-                    projectDetails.liveUrl ||
-                    projectDetails.githubUrl
-                  }
-                  target="_blank"
-                  rel="noreferrer"
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: "12px",
+                    flexWrap: "wrap",
+                    marginTop: "20px",
+                  }}
                 >
-                  View Project
-                  <i className="bi bi-arrow-up-right"></i>
-                </a>
+                  {projectDetails.liveUrl && (
+                    <a
+                      className="primary-btn"
+                      href={projectDetails.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Live Demo
+                      <i className="bi bi-arrow-up-right"></i>
+                    </a>
+                  )}
+
+                  {projectDetails.githubUrl && (
+                    <a
+                      className="secondary-btn"
+                      href={projectDetails.githubUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      GitHub Repository
+                      <i className="bi bi-github"></i>
+                    </a>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -608,18 +648,38 @@ function App() {
                 Back
               </button>
 
-              <a
-                className="primary-btn"
-                href={
-                  projectDetails.liveUrl ||
-                  projectDetails.githubUrl
-                }
-                target="_blank"
-                rel="noreferrer"
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: "12px",
+                  flexWrap: "wrap",
+                }}
               >
-                View Project
-                <i className="bi bi-arrow-up-right"></i>
-              </a>
+                {projectDetails.liveUrl && (
+                  <a
+                    className="primary-btn"
+                    href={projectDetails.liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live Demo
+                    <i className="bi bi-arrow-up-right"></i>
+                  </a>
+                )}
+
+                {projectDetails.githubUrl && (
+                  <a
+                    className="secondary-btn"
+                    href={projectDetails.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub Repository
+                    <i className="bi bi-github"></i>
+                  </a>
+                )}
+              </div>
             </div>
           </div>
         </div>
@@ -1113,6 +1173,7 @@ function App() {
                         ))}
                     </div>
 
+                    {/* Homepage button remains unchanged. */}
                     <button
                       className="project-link"
                       onClick={() => openProject(project)}
@@ -1628,3 +1689,4 @@ function App() {
 }
 
 export default App;
+
